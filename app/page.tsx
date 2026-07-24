@@ -27,8 +27,10 @@ export default function Home() {
   const [pulse, setPulse] = useState(0);
   const [isStriking, setIsStriking] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
+  const [loopOn, setLoopOn] = useState(false);
   const [thought, setThought] = useState(THOUGHTS[0]);
   const audioRef = useRef<ZenAudio | null>(null);
+  const loopAudioRef = useRef<HTMLAudioElement | null>(null);
   const strikeAudioPoolRef = useRef<HTMLAudioElement[]>([]);
   const strikeAudioIndexRef = useRef(0);
   const strikeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -46,8 +48,17 @@ export default function Home() {
       return audio;
     });
 
+    const loopAudio = new Audio("/zen-loop.mp3");
+    loopAudio.loop = true;
+    loopAudio.preload = "auto";
+    loopAudio.volume = 0.62;
+    loopAudio.load();
+    loopAudioRef.current = loopAudio;
+
     return () => {
       if (strikeTimerRef.current) clearTimeout(strikeTimerRef.current);
+      loopAudioRef.current?.pause();
+      loopAudioRef.current?.removeAttribute("src");
       strikeAudioPoolRef.current.forEach((audio) => {
         audio.pause();
         audio.removeAttribute("src");
@@ -161,8 +172,30 @@ export default function Home() {
   const toggleMusic = () => {
     const next = !musicOn;
     musicHasStartedRef.current = true;
+    if (next && loopAudioRef.current) {
+      loopAudioRef.current.pause();
+      setLoopOn(false);
+    }
     setMusicOn(next);
     setAmbient(next);
+  };
+
+  const toggleLoop = () => {
+    const audio = loopAudioRef.current;
+    if (!audio) return;
+
+    const next = !loopOn;
+    if (next) {
+      musicHasStartedRef.current = true;
+      setMusicOn(false);
+      setAmbient(false);
+      setLoopOn(true);
+      void audio.play().catch(() => setLoopOn(false));
+      return;
+    }
+
+    audio.pause();
+    setLoopOn(false);
   };
 
   return (
@@ -225,6 +258,23 @@ export default function Home() {
           <span className="count">今日 · {count} 念</span>
         </div>
       </section>
+
+      <div className="loop-player">
+        <button
+          className={`loop-button ${loopOn ? "is-on" : ""}`}
+          type="button"
+          onClick={toggleLoop}
+          aria-pressed={loopOn}
+          aria-label={loopOn ? "暂停循环播放" : "开始循环播放"}
+        >
+          <span className="loop-status" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span>{loopOn ? "暂停循环" : "循环播放"}</span>
+        </button>
+      </div>
 
       <footer className="footer">
         <span className="hint-dot" aria-hidden="true" />
