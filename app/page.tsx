@@ -131,12 +131,6 @@ export default function Home() {
   }, []);
 
   const handleStrike = useCallback(() => {
-    const loopAudio = loopAudioRef.current;
-    if (loopAudio && !loopAudio.paused) {
-      loopAudio.pause();
-      setLoopOn(false);
-    }
-
     playWoodenStrike();
 
     setIsStriking(false);
