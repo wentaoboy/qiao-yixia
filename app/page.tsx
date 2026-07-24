@@ -255,36 +255,40 @@ export default function Home() {
           </span>
         </button>
 
-        <div className="reflection" aria-live="polite">
-          <span className="thought">{thought}</span>
-          <span className="divider" aria-hidden="true" />
-          <span className="count">今日 · {count} 念</span>
+        <div className="status-cluster">
+          <div className="reflection" aria-live="polite">
+            <span className="thought">{thought}</span>
+            <span className="divider" aria-hidden="true" />
+            <span className="count">今日 · {count} 念</span>
+          </div>
+
+          <div className="action-bar">
+            <div className="loop-player">
+              <button
+                className={`loop-button ${loopOn ? "is-on" : ""}`}
+                type="button"
+                onClick={toggleLoop}
+                aria-pressed={loopOn}
+                aria-label={loopOn ? "暂停循环播放" : "开始循环播放"}
+              >
+                <span className="loop-status" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span>{loopOn ? "暂停循环" : "循环播放"}</span>
+              </button>
+            </div>
+
+            <footer className="footer">
+              <span className="hint-dot" aria-hidden="true" />
+              <span>轻触木鱼</span>
+              <span className="hint-separator">或</span>
+              <kbd>SPACE</kbd>
+            </footer>
+          </div>
         </div>
       </section>
-
-      <div className="loop-player">
-        <button
-          className={`loop-button ${loopOn ? "is-on" : ""}`}
-          type="button"
-          onClick={toggleLoop}
-          aria-pressed={loopOn}
-          aria-label={loopOn ? "暂停循环播放" : "开始循环播放"}
-        >
-          <span className="loop-status" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span>{loopOn ? "暂停循环" : "循环播放"}</span>
-        </button>
-      </div>
-
-      <footer className="footer">
-        <span className="hint-dot" aria-hidden="true" />
-        <span>轻触木鱼</span>
-        <span className="hint-separator">或</span>
-        <kbd>SPACE</kbd>
-      </footer>
 
       <div className="side-note" aria-hidden="true">
         静&nbsp;&nbsp;·&nbsp;&nbsp;听

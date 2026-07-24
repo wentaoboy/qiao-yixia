@@ -77,34 +77,38 @@
           </span>
         </button>
 
-        <div class="reflection" aria-live="polite">
-          <span id="thought" class="thought">一声一念，念起即觉</span>
-          <span class="divider" aria-hidden="true"></span>
-          <span id="count" class="count">今日 · 0 念</span>
+        <div class="status-cluster">
+          <div class="reflection" aria-live="polite">
+            <span id="thought" class="thought">一声一念，念起即觉</span>
+            <span class="divider" aria-hidden="true"></span>
+            <span id="count" class="count">今日 · 0 念</span>
+          </div>
+
+          <div class="action-bar">
+            <div class="loop-player">
+              <button
+                id="loop-button"
+                class="loop-button"
+                type="button"
+                aria-pressed="false"
+                aria-label="开始循环播放"
+              >
+                <span class="loop-status" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </span>
+                <span id="loop-label">循环播放</span>
+              </button>
+            </div>
+
+            <footer class="footer">
+              <span class="hint-dot" aria-hidden="true"></span>
+              <span>轻触木鱼</span>
+              <span class="hint-separator">或</span>
+              <kbd>SPACE</kbd>
+            </footer>
+          </div>
         </div>
       </section>
-
-      <div class="loop-player">
-        <button
-          id="loop-button"
-          class="loop-button"
-          type="button"
-          aria-pressed="false"
-          aria-label="开始循环播放"
-        >
-          <span class="loop-status" aria-hidden="true">
-            <i></i><i></i><i></i>
-          </span>
-          <span id="loop-label">循环播放</span>
-        </button>
-      </div>
-
-      <footer class="footer">
-        <span class="hint-dot" aria-hidden="true"></span>
-        <span>轻触木鱼</span>
-        <span class="hint-separator">或</span>
-        <kbd>SPACE</kbd>
-      </footer>
 
       <div class="side-note" aria-hidden="true">静&nbsp;&nbsp;·&nbsp;&nbsp;听</div>
     </main>
