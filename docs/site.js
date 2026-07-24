@@ -146,6 +146,7 @@ const playWoodenStrike = () => {
 };
 
 const strike = () => {
+  if (!loopAudio.paused) stopLoop();
   playWoodenStrike();
 
   instrument.classList.remove("is-striking");
