@@ -29,6 +29,8 @@ export default function Home() {
   const [musicOn, setMusicOn] = useState(false);
   const [thought, setThought] = useState(THOUGHTS[0]);
   const audioRef = useRef<ZenAudio | null>(null);
+  const strikeAudioPoolRef = useRef<HTMLAudioElement[]>([]);
+  const strikeAudioIndexRef = useRef(0);
   const strikeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const musicHasStartedRef = useRef(false);
 
@@ -36,8 +38,20 @@ export default function Home() {
     const stored = window.localStorage.getItem(`zen-count-${todayKey()}`);
     if (stored) setCount(Number.parseInt(stored, 10) || 0);
 
+    strikeAudioPoolRef.current = Array.from({ length: 4 }, () => {
+      const audio = new Audio("/mokugyo-strike.m4a");
+      audio.preload = "auto";
+      audio.volume = 0.92;
+      audio.load();
+      return audio;
+    });
+
     return () => {
       if (strikeTimerRef.current) clearTimeout(strikeTimerRef.current);
+      strikeAudioPoolRef.current.forEach((audio) => {
+        audio.pause();
+        audio.removeAttribute("src");
+      });
       audioRef.current?.sources.forEach((source) => source.stop());
       audioRef.current?.context.close();
     };
@@ -97,43 +111,14 @@ export default function Home() {
   );
 
   const playWoodenStrike = useCallback(() => {
-    const { context } = ensureAudio();
-    const now = context.currentTime;
+    const pool = strikeAudioPoolRef.current;
+    if (!pool.length) return;
 
-    const body = context.createOscillator();
-    const bodyGain = context.createGain();
-    const bodyFilter = context.createBiquadFilter();
-    body.type = "sine";
-    body.frequency.setValueAtTime(228, now);
-    body.frequency.exponentialRampToValueAtTime(96, now + 0.18);
-    bodyFilter.type = "bandpass";
-    bodyFilter.frequency.value = 310;
-    bodyFilter.Q.value = 1.1;
-    bodyGain.gain.setValueAtTime(0.0001, now);
-    bodyGain.gain.exponentialRampToValueAtTime(0.34, now + 0.008);
-    bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
-    body.connect(bodyFilter).connect(bodyGain).connect(context.destination);
-    body.start(now);
-    body.stop(now + 0.38);
-
-    const noiseLength = Math.floor(context.sampleRate * 0.075);
-    const buffer = context.createBuffer(1, noiseLength, context.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let index = 0; index < noiseLength; index += 1) {
-      data[index] = (Math.random() * 2 - 1) * (1 - index / noiseLength);
-    }
-    const knock = context.createBufferSource();
-    const knockFilter = context.createBiquadFilter();
-    const knockGain = context.createGain();
-    knock.buffer = buffer;
-    knockFilter.type = "bandpass";
-    knockFilter.frequency.value = 820;
-    knockFilter.Q.value = 1.8;
-    knockGain.gain.setValueAtTime(0.12, now);
-    knockGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
-    knock.connect(knockFilter).connect(knockGain).connect(context.destination);
-    knock.start(now);
-  }, [ensureAudio]);
+    const audio = pool[strikeAudioIndexRef.current % pool.length];
+    strikeAudioIndexRef.current += 1;
+    audio.currentTime = 0;
+    void audio.play();
+  }, []);
 
   const handleStrike = useCallback(() => {
     playWoodenStrike();
