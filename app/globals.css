@@ -42,10 +42,10 @@ button {
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.98) 0 22%, transparent 64%),
-    radial-gradient(ellipse at 7% 34%, rgba(190, 169, 129, 0.13), transparent 26%),
-    radial-gradient(ellipse at 93% 68%, rgba(190, 169, 129, 0.09), transparent 25%),
-    linear-gradient(118deg, #f6f0e6 0%, #fffdf8 46%, #f7f1e8 100%);
+    radial-gradient(circle at 71% 47%, rgba(255, 255, 255, 0.98) 0 20%, transparent 58%),
+    radial-gradient(ellipse at 8% 37%, rgba(190, 169, 129, 0.14), transparent 29%),
+    radial-gradient(ellipse at 93% 75%, rgba(190, 169, 129, 0.08), transparent 27%),
+    linear-gradient(116deg, #f5efe4 0%, #fffdf8 45%, #f8f2e9 100%);
 }
 
 .zen-page::before {
@@ -64,10 +64,10 @@ button {
 .zen-page::after {
   content: "";
   position: absolute;
-  width: min(42vw, 620px);
+  width: min(38vw, 580px);
   aspect-ratio: 1;
-  left: -12vw;
-  bottom: -20vw;
+  left: -14vw;
+  bottom: -17vw;
   z-index: -1;
   border: 1px solid rgba(184, 148, 85, 0.08);
   border-radius: 50%;
@@ -85,21 +85,21 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 30px clamp(24px, 4vw, 68px);
+  padding: 34px clamp(28px, 5vw, 84px);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 13px;
   color: var(--ink);
   text-decoration: none;
 }
 
 .brand-mark {
   display: grid;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   place-items: center;
   border: 1px solid rgba(184, 148, 85, 0.65);
   border-radius: 50%;
@@ -109,8 +109,8 @@ button {
 }
 
 .brand-name {
-  font-size: 15px;
-  letter-spacing: 0.28em;
+  font-size: 14px;
+  letter-spacing: 0.36em;
 }
 
 .sound-control {
@@ -168,55 +168,86 @@ button {
 }
 
 .meditation {
-  display: flex;
+  display: grid;
+  width: min(100%, 1500px);
   min-height: 100svh;
-  flex-direction: column;
+  margin: 0 auto;
+  grid-template:
+    "intro instrument" auto
+    "reflection instrument" auto
+    / minmax(360px, 0.74fr) minmax(560px, 1.26fr);
   align-items: center;
-  justify-content: center;
-  padding: 92px 24px 64px;
+  column-gap: clamp(30px, 3.2vw, 70px);
+  padding: 114px clamp(64px, 7vw, 116px) 108px;
 }
 
 .intro {
   position: relative;
   z-index: 2;
-  width: 100%;
-  text-align: center;
+  grid-area: intro;
+  align-self: end;
+  max-width: 520px;
+  padding: 0 0 clamp(20px, 3.5vh, 42px);
+  text-align: left;
+}
+
+.intro::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -30px;
+  width: 1px;
+  height: 52px;
+  background: linear-gradient(to bottom, rgba(184, 148, 85, 0.62), transparent);
 }
 
 .eyebrow {
-  margin: 0 0 13px;
+  margin: 0 0 23px;
   color: var(--gold);
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.36em;
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(38px, 4.4vw, 64px);
+  font-size: clamp(58px, 5.2vw, 82px);
   font-weight: 400;
-  letter-spacing: 0.18em;
-  line-height: 1.18;
-  text-indent: 0.18em;
-  text-wrap: balance;
+  letter-spacing: 0.09em;
+  line-height: 1.12;
+  text-wrap: nowrap;
+}
+
+h1 span {
+  display: block;
+}
+
+h1 span:last-child {
+  margin-top: 0.08em;
+  margin-left: 1.13em;
+  color: #42362b;
 }
 
 .subtitle {
-  margin: 15px 0 0;
+  max-width: 31em;
+  margin: 29px 0 0;
   color: var(--muted);
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
   font-size: 12px;
   font-weight: 300;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.17em;
+  line-height: 2;
 }
 
 .instrument {
   position: relative;
   display: block;
-  width: min(63vh, 680px, 80vw);
+  width: min(78vh, 820px, 58vw);
   aspect-ratio: 1;
-  margin: clamp(-58px, -5.6vh, -34px) 0 clamp(-62px, -6vh, -38px);
+  margin: 0 clamp(-80px, -4vw, -28px) 0 0;
+  grid-area: instrument;
+  justify-self: end;
   padding: 0;
   overflow: visible;
   border: 0;
@@ -240,7 +271,7 @@ h1 {
   object-fit: cover;
   user-select: none;
   mix-blend-mode: multiply;
-  filter: saturate(0.92) contrast(1.01);
+  filter: saturate(0.9) contrast(1.015);
   transition:
     transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
     filter 0.42s ease;
@@ -357,11 +388,14 @@ h1 {
   display: flex;
   min-height: 24px;
   align-items: center;
-  justify-content: center;
-  gap: 18px;
+  grid-area: reflection;
+  align-self: start;
+  justify-content: flex-start;
+  gap: 22px;
+  padding-top: clamp(12px, 2.3vh, 28px);
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
   font-size: 11px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
 }
 
 .thought {
@@ -381,12 +415,11 @@ h1 {
 
 .footer {
   position: absolute;
-  bottom: 25px;
-  left: 50%;
+  right: clamp(28px, 5vw, 84px);
+  bottom: 36px;
   display: flex;
   align-items: center;
   gap: 9px;
-  transform: translateX(-50%);
   color: rgba(84, 73, 61, 0.52);
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
   font-size: 9px;
@@ -397,26 +430,25 @@ h1 {
 .loop-player {
   position: absolute;
   z-index: 10;
-  bottom: 58px;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 30px;
+  left: clamp(64px, 7vw, 116px);
 }
 
 .loop-button {
   display: flex;
-  min-width: 142px;
-  height: 38px;
+  min-width: 152px;
+  height: 42px;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 0 20px;
+  padding: 0 23px;
   border: 1px solid rgba(184, 148, 85, 0.28);
   border-radius: 999px;
   background: rgba(255, 253, 248, 0.74);
   color: #78664f;
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
   font-size: 10px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.22em;
   cursor: pointer;
   box-shadow: 0 7px 28px rgba(99, 70, 36, 0.05);
   backdrop-filter: blur(12px);
@@ -492,7 +524,7 @@ kbd {
 .side-note {
   position: absolute;
   top: 50%;
-  left: clamp(18px, 3vw, 46px);
+  right: clamp(18px, 2.3vw, 40px);
   transform: translateY(-50%);
   color: rgba(129, 103, 67, 0.38);
   font-size: 10px;
@@ -578,7 +610,39 @@ kbd {
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 1040px) {
+  .meditation {
+    grid-template:
+      "intro instrument" auto
+      "reflection instrument" auto
+      / minmax(300px, 0.85fr) minmax(480px, 1.15fr);
+    column-gap: 16px;
+    padding-right: 42px;
+    padding-left: 54px;
+  }
+
+  h1 {
+    font-size: clamp(52px, 6vw, 66px);
+  }
+
+  .instrument {
+    width: min(70vh, 690px, 62vw);
+    margin-right: -54px;
+  }
+
+  .loop-player {
+    left: 54px;
+  }
+}
+
+@media (max-width: 820px) {
+  .zen-page {
+    overflow-y: auto;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.98) 0 20%, transparent 63%),
+      linear-gradient(146deg, #f5efe4 0%, #fffdf8 48%, #f7f0e6 100%);
+  }
+
   .topbar {
     padding: 22px 20px;
   }
@@ -592,24 +656,52 @@ kbd {
   }
 
   .meditation {
-    padding: 102px 14px 68px;
+    display: flex;
+    width: 100%;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    padding: 104px 16px 136px;
+  }
+
+  .intro {
+    align-self: stretch;
+    max-width: none;
+    padding-bottom: 0;
+    text-align: center;
+  }
+
+  .intro::after {
+    display: none;
+  }
+
+  .eyebrow {
+    margin-bottom: 15px;
+    font-size: 9px;
+    letter-spacing: 0.3em;
   }
 
   h1 {
-    font-size: clamp(34px, 10.5vw, 48px);
-    letter-spacing: 0.12em;
-    text-indent: 0.12em;
+    font-size: clamp(40px, 11.8vw, 62px);
+    letter-spacing: 0.08em;
+    line-height: 1.15;
+  }
+
+  h1 span:last-child {
+    margin-top: 0;
+    margin-left: 0.9em;
   }
 
   .subtitle {
-    font-size: 11px;
-    letter-spacing: 0.1em;
+    margin: 18px auto 0;
+    font-size: 10px;
+    letter-spacing: 0.11em;
   }
 
   .instrument {
-    width: min(104vw, 590px);
-    margin-top: -32px;
-    margin-bottom: -44px;
+    width: min(108vw, 650px);
+    margin: -22px -4vw -48px;
+    align-self: center;
   }
 
   .mallet {
@@ -618,13 +710,18 @@ kbd {
   }
 
   .reflection {
+    align-self: center;
+    justify-content: center;
     gap: 12px;
+    padding-top: 0;
     font-size: 10px;
     letter-spacing: 0.12em;
   }
 
   .loop-player {
-    bottom: 55px;
+    bottom: 62px;
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .loop-button {
@@ -636,30 +733,39 @@ kbd {
   .side-note {
     display: none;
   }
+
+  .footer {
+    right: auto;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }
 
-@media (max-height: 740px) and (min-width: 701px) {
+@media (max-height: 760px) and (min-width: 821px) {
   .meditation {
-    padding-top: 74px;
-    padding-bottom: 46px;
+    padding-top: 88px;
+    padding-bottom: 82px;
   }
 
   .eyebrow {
-    margin-bottom: 8px;
+    margin-bottom: 15px;
   }
 
   .subtitle {
-    margin-top: 10px;
+    margin-top: 20px;
   }
 
   .instrument {
-    width: min(59vh, 570px);
-    margin-top: -45px;
-    margin-bottom: -44px;
+    width: min(73vh, 680px, 56vw);
   }
 
   .footer {
-    bottom: 14px;
+    bottom: 26px;
+  }
+
+  .loop-player {
+    bottom: 20px;
   }
 }
 

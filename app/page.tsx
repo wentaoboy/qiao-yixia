@@ -224,7 +224,10 @@ export default function Home() {
       <section className="meditation">
         <div className="intro">
           <p className="eyebrow">一声木鱼 · 一念归心</p>
-          <h1>敲一下，想一下</h1>
+          <h1>
+            <span>敲一下，</span>
+            <span>想一下</span>
+          </h1>
           <p className="subtitle">把纷乱交给回声。此刻，只听一声。</p>
         </div>
 
