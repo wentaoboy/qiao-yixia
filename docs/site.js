@@ -26,7 +26,6 @@ let count = Number.parseInt(
 );
 let musicOn = false;
 let loopOn = false;
-let musicHasStarted = false;
 let strikeTimer = null;
 let audioContext = null;
 let ambientGain = null;
@@ -113,7 +112,6 @@ const stopLoop = () => {
 
 const toggleMusic = () => {
   const next = !musicOn;
-  musicHasStarted = true;
   if (next) stopLoop();
   musicOn = next;
   setAmbient(next);
@@ -126,7 +124,6 @@ const toggleLoop = async () => {
     return;
   }
 
-  musicHasStarted = true;
   musicOn = false;
   setAmbient(false);
   updateMusicButton();
@@ -149,14 +146,8 @@ const playWoodenStrike = () => {
 };
 
 const strike = () => {
+  if (!loopAudio.paused) stopLoop();
   playWoodenStrike();
-
-  if (!musicHasStarted) {
-    musicHasStarted = true;
-    musicOn = true;
-    setAmbient(true);
-    updateMusicButton();
-  }
 
   instrument.classList.remove("is-striking");
   void instrument.offsetWidth;

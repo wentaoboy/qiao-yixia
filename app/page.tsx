@@ -34,7 +34,6 @@ export default function Home() {
   const strikeAudioPoolRef = useRef<HTMLAudioElement[]>([]);
   const strikeAudioIndexRef = useRef(0);
   const strikeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const musicHasStartedRef = useRef(false);
 
   useEffect(() => {
     const stored = window.localStorage.getItem(`zen-count-${todayKey()}`);
@@ -132,13 +131,13 @@ export default function Home() {
   }, []);
 
   const handleStrike = useCallback(() => {
-    playWoodenStrike();
-
-    if (!musicHasStartedRef.current) {
-      musicHasStartedRef.current = true;
-      setMusicOn(true);
-      setAmbient(true);
+    const loopAudio = loopAudioRef.current;
+    if (loopAudio && !loopAudio.paused) {
+      loopAudio.pause();
+      setLoopOn(false);
     }
+
+    playWoodenStrike();
 
     setIsStriking(false);
     window.requestAnimationFrame(() => setIsStriking(true));
@@ -152,7 +151,7 @@ export default function Home() {
       setThought(THOUGHTS[next % THOUGHTS.length]);
       return next;
     });
-  }, [playWoodenStrike, setAmbient]);
+  }, [playWoodenStrike]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -171,7 +170,6 @@ export default function Home() {
 
   const toggleMusic = () => {
     const next = !musicOn;
-    musicHasStartedRef.current = true;
     if (next && loopAudioRef.current) {
       loopAudioRef.current.pause();
       setLoopOn(false);
@@ -186,7 +184,6 @@ export default function Home() {
 
     const next = !loopOn;
     if (next) {
-      musicHasStartedRef.current = true;
       setMusicOn(false);
       setAmbient(false);
       setLoopOn(true);
